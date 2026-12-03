@@ -1,3 +1,5 @@
+import { doesTreeExist } from './does-tree-exist';
+import { findNextIndex } from './find-next-index';
 import { TreeLocations } from './models';
 
 export function squareCounter(treeLocations: TreeLocations[]): number {
@@ -23,12 +25,12 @@ export function squareCounter(treeLocations: TreeLocations[]): number {
         const sideLength = topRight.x - topLeft.x;
 
         const bottomLeftTarget: TreeLocations = { x: topLeft.x, y: topLeft.y + sideLength };
-        if (!findTree(treeLocations, currentRowIndex, bottomLeftTarget)) {
+        if (!doesTreeExist(treeLocations, currentRowIndex, bottomLeftTarget)) {
           continue;
         }
 
         const bottomRightTarget: TreeLocations = { x: topRight.x, y: topRight.y + sideLength };
-        if (!findTree(treeLocations, currentRowIndex, bottomRightTarget)) {
+        if (!doesTreeExist(treeLocations, currentRowIndex, bottomRightTarget)) {
           continue;
         }
 
@@ -41,36 +43,4 @@ export function squareCounter(treeLocations: TreeLocations[]): number {
   }
 
   return foundSquares;
-}
-
-export function findNextIndex(
-  treeLocations: TreeLocations[],
-  currentIndex: number,
-  currentYValue: number,
-): number {
-  let nextRowIndex = -1;
-  for (let j = currentIndex; j < treeLocations.length; j++) {
-    const yValueToCheck = treeLocations[j].y;
-    if (yValueToCheck > currentYValue) {
-      nextRowIndex = j;
-      break;
-    }
-  }
-  return nextRowIndex;
-}
-
-function findTree(
-  treeLocations: TreeLocations[],
-  currentIndex: number, // don't look before this
-  target: TreeLocations,
-): boolean {
-  for (let i = currentIndex; i < treeLocations.length; i++) {
-    const currentTree = treeLocations[i];
-    if (currentTree.y > target.y) break;
-
-    if (currentTree.x === target.x && currentTree.y === target.y) {
-      return true;
-    }
-  }
-  return false;
 }

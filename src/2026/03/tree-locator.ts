@@ -1,11 +1,10 @@
 import { TreeLocations } from './models';
 
-export function treeLocator(map: string): TreeLocations[] {
-  const rows = map.split('\n');
+export function treeLocator(mapArray: string[]): TreeLocations[] {
 
   const treeLocations: TreeLocations[] = [];
-  for (let y = 0; y < rows.length; y++) {
-    const currentRow = rows[y];
+  for (let y = 0; y < mapArray.length; y++) {
+    const currentRow = mapArray[y];
     const rowLength = currentRow.length;
 
     for (let x = 0; x < rowLength; x++) {

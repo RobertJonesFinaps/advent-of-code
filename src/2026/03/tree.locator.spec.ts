@@ -2,15 +2,15 @@ import { TreeLocations } from './models';
 import { treeLocator } from './tree-locator';
 
 describe('treeLocator', () => {
-  it.each<{ case: Number; map: string; expected: TreeLocations[] }>([
+  it.each<{ case: Number; map: string[]; expected: TreeLocations[] }>([
     {
       case: 0,
-      map: '',
+      map: [],
       expected: [],
     },
     {
       case: 1,
-      map: '##\n##\n',
+      map: ['##', '##'],
       expected: [
         { x: 0, y: 0 },
         { x: 1, y: 0 },
@@ -20,7 +20,7 @@ describe('treeLocator', () => {
     },
     {
       case: 2,
-      map: '#...#\n.....\n.....\n.....\n#...#',
+      map: ['#...#', '.....', '.....', '.....', '#...#'],
       expected: [
         { x: 0, y: 0 },
         { x: 4, y: 0 },
@@ -30,7 +30,7 @@ describe('treeLocator', () => {
     },
     {
       case: 3,
-      map: '.....\n.....\n.##..\n.##..\n.....',
+      map: ['.....', '.....', '.##..', '.##..', '.....'],
       expected: [
         { x: 1, y: 2 },
         { x: 2, y: 2 },
@@ -40,7 +40,7 @@ describe('treeLocator', () => {
     },
     {
       case: 4,
-      map: '#.#.#\n.....\n#.#.#\n.....\n#.#.#',
+      map: ['#.#.#', '.....', '#.#.#', '.....', '#.#.#'],
       expected: [
         { x: 0, y: 0 },
         { x: 2, y: 0 },
@@ -55,7 +55,7 @@ describe('treeLocator', () => {
     },
     {
       case: 5,
-      map: '#####\n#####\n#####\n#####\n#####',
+      map: ['#####', '#####', '#####', '#####', '#####'],
       expected: [
         { x: 0, y: 0 },
         { x: 1, y: 0 },
