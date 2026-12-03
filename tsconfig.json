@@ -5,12 +5,18 @@
     "strict": true,
     "esModuleInterop": true,
     "moduleResolution": "Bundler",
-    "baseUrl": "src",
     "paths": {
-      "*": [
-        "*"
+      "utils": [
+        "./src/utils/index.ts"
+      ],
+      "utils/*": [
+        "./src/utils/*"
       ]
     },
+    "types": [
+      "jest",
+      "node"
+    ],
     "skipLibCheck": true
   },
   "include": [
